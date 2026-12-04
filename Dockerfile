@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG RUST_VERSION=1.99.0
+ARG RUST_VERSION=1.100.1
 ARG APP_NAME=my-site
 ARG UID=1000
 
@@ -19,7 +19,7 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-COPY Cargo.toml Cargo.lock .cargo ./
+COPY Cargo.toml Cargo.lock ./
 COPY src/ ./src/
 
 RUN --mount=type=cache,target=/app/target/ \
